@@ -8,7 +8,7 @@
 # sync_dir = "~/OneDrive"
 # skip_file = "~*|.~*|*.tmp"
 monitor_interval = "30"
-skip_dir = "*.venv|Pictures"
+skip_dir = "*.venv|Pictures|/Games"
 # log_dir = "/var/log/onedrive/"
 # drive_id = ""
 # upload_only = "false"
