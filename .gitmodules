@@ -1,0 +1,3 @@
+[submodule "pi-config"]
+	path = .config/pi/agent
+	url = https://github.com/maxdswain/pi-config.git
