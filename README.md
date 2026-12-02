@@ -12,7 +12,7 @@ My personal Arch Linux configuration files, managed as a **bare Git repository**
 | Desktop bar | `.config/polybar/*`, `.config/wallpaper.jpg` | Polybar theme, DWM integration, network, Bluetooth, weather, battery, and multi-monitor launcher. |
 | Editors and development | `.config/nvim/init.vim`, `.config/Code/User/*`, `.config/ruff/pyproject.toml` | Neovim basics; VS Code settings/keybindings for Git signing, Python/Ruff, C/C++, Go, and Vim; strict Ruff linting with NumPy docstrings. |
 | Media and applications | `.config/mpv/*`, `.config/onedrive/config`, `.librewolf/librewolf.overrides.cfg`, `.config/gtk-3.0/settings.ini` | mpv volume and thumbnail scripts, OneDrive polling/venv exclusion, LibreWolf preferences, and GTK settings. |
-| Node and Pi | `.config/npm/npmrc`, `.config/pi/agent/*` | XDG-based npm paths plus Pi settings, extensions, task agents, web-fetch dependencies, and PDF-reader scripts. |
+| Node and Pi | `.config/npm/npmrc`, `.config/pi/agent` | XDG-based npm paths and the [pi-config](https://github.com/maxdswain/pi-config) submodule (Pi settings, extensions, and skills). |
 
 ## Install
 
@@ -21,7 +21,7 @@ My personal Arch Linux configuration files, managed as a **bare Git repository**
 ```sh
 git clone --bare -b main git@github.com:maxdswain/.dotfiles.git "$HOME/.dotfiles"
 alias config='/usr/bin/git --git-dir="$HOME/.dotfiles" --work-tree="$HOME"'
-config checkout
+config checkout && config submodule update --init --recursive
 config config --local status.showUntrackedFiles no
 ```
 
@@ -71,7 +71,7 @@ Foot is a separate Wayland terminal configuration and is not started by `.xinitr
 - **tmux:** clipboard bindings call `xclip`; use an X11 session or adjust them for Wayland.
 - **OneDrive:** run `onedrive --synchronize` once and authenticate before enabling its monitor service. The tracked config skips `.venv` directories and polls every 30 seconds.
 - **VS Code:** install the Ruff, C/C++, Vim, and desired Go extensions to use the referenced formatter/features.
-- **Pi:** install Pi with `npm install -g --ignore-scripts @earendil-works/pi-coding-agent`, then use the tracked `.config/pi/agent/settings.json`. Its configured packages are `@gotgenes/pi-permission-system`, `@tintinweb/pi-tasks`, and `pi-codex-search`; the local web-fetch extension has its own `package.json`, and the PDF skill requires `PyMuPDF==1.27.2.2`.
+- **Pi:** install Pi with `npm install -g --ignore-scripts @earendil-works/pi-coding-agent`. Run `npm ci` in each submodule extension directory that has a lockfile (`extensions/browser` and `extensions/web-fetch`).
 
 ## Updating the repository
 
