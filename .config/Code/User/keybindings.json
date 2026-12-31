@@ -48,4 +48,72 @@
         "key": "ctrl+k",
         "command": ""
     },
+    // Send tmux's M-c (kill-pane) only for Super+C.
+    {
+        "key": "meta+c",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001bc" },
+        "when": "terminalFocus"
+    },
+    // Consume Alt+C locally by focusing the already focused terminal.
+    {
+        "key": "alt+c",
+        "command": "workbench.action.terminal.focus",
+        "when": "terminalFocus"
+    },
+    // Match st: send Super+1–9 to tmux as Alt+1–9.
+    {
+        "key": "meta+1",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001b1" },
+        "when": "terminalFocus"
+    },
+    {
+        "key": "meta+2",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001b2" },
+        "when": "terminalFocus"
+    },
+    {
+        "key": "meta+3",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001b3" },
+        "when": "terminalFocus"
+    },
+    {
+        "key": "meta+4",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001b4" },
+        "when": "terminalFocus"
+    },
+    {
+        "key": "meta+5",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001b5" },
+        "when": "terminalFocus"
+    },
+    {
+        "key": "meta+6",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001b6" },
+        "when": "terminalFocus"
+    },
+    {
+        "key": "meta+7",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001b7" },
+        "when": "terminalFocus"
+    },
+    {
+        "key": "meta+8",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001b8" },
+        "when": "terminalFocus"
+    },
+    {
+        "key": "meta+9",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001b9" },
+        "when": "terminalFocus"
+    },
 ]
